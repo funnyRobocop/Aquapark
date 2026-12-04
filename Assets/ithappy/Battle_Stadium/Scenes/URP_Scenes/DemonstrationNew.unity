@@ -16051,6 +16051,7 @@ Transform:
   - {fileID: 406463348}
   - {fileID: 2109722518}
   - {fileID: 1008517023}
+  - {fileID: 819866753}
   m_Father: {fileID: 1217623203}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &503788951
@@ -27529,7 +27530,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 819866752}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -27547,7 +27548,7 @@ Transform:
   - {fileID: 2068631349}
   - {fileID: 921988898}
   - {fileID: 253427991}
-  m_Father: {fileID: 1547079663}
+  m_Father: {fileID: 499639297}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &821857342
 PrefabInstance:
@@ -41522,6 +41523,10 @@ PrefabInstance:
       value: box_013
       objectReference: {fileID: 0}
     - target: {fileID: 4390612383154607444, guid: 3e1d5420b88a4b6419e4c05c310b53ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390612383154607444, guid: 3e1d5420b88a4b6419e4c05c310b53ba, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -54218,7 +54223,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1560523785}
-  - {fileID: 819866753}
   - {fileID: 844043694680452665}
   - {fileID: 787924969}
   - {fileID: 355569443981392053}
@@ -72990,6 +72994,10 @@ PrefabInstance:
       value: arc_004
       objectReference: {fileID: 0}
     - target: {fileID: 5094499485446888046, guid: 1ec625807a4ad644782249f6b29d90db, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5094499485446888046, guid: 1ec625807a4ad644782249f6b29d90db, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -78581,6 +78589,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1473699261}
     m_Modifications:
+    - target: {fileID: 7018558973279150448, guid: 3e6e8a448d2903a40b4e17771ec245f4, type: 3}
+      propertyPath: m_Convex
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7650606521625366170, guid: 3e6e8a448d2903a40b4e17771ec245f4, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.9999999
