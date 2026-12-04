@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.20784315, g: 0.5058824, b: 0.9568628, a: 1}
-  m_SkyboxMaterial: {fileID: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: e483ce51b42be7043be3dc7e7919afea, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -37,7 +37,7 @@ RenderSettings:
   m_ReflectionBounces: 1
   m_ReflectionIntensity: 0.75
   m_CustomReflection: {fileID: 0}
-  m_Sun: {fileID: 1358009757}
+  m_Sun: {fileID: 1621706890}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -36100,7 +36100,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &763796682
 Transform:
   m_ObjectHideFlags: 0
@@ -65891,11 +65891,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b3d78d4233fffc44e90b2760eb1a7d5c, type: 3}
---- !u!108 &1358009757 stripped
-Light:
-  m_CorrespondingSourceObject: {fileID: 3623507799683093044, guid: b3d78d4233fffc44e90b2760eb1a7d5c, type: 3}
-  m_PrefabInstance: {fileID: 1358009756}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1358280235
 GameObject:
   m_ObjectHideFlags: 0
@@ -78998,7 +78993,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 4
+  m_Lightmapping: 1
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -97798,6 +97793,10 @@ PrefabInstance:
     - target: {fileID: 6195722153363161276, guid: 06cd1001c45438547b3015af1e0f1a27, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 2.045
+      objectReference: {fileID: 0}
+    - target: {fileID: 6787466340445736471, guid: 06cd1001c45438547b3015af1e0f1a27, type: 3}
+      propertyPath: m_ClearFlags
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6787466340445736471, guid: 06cd1001c45438547b3015af1e0f1a27, type: 3}
       propertyPath: field of view
