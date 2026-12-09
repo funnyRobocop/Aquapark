@@ -33,9 +33,17 @@ namespace NonameGame
         [SerializeField] private PlayerGrab  _playerGrab;
         [SerializeField] private PlayerView  _playerView;
         [SerializeField] private Transform   _cameraTarget;      // Follow-target для CinemachineCamera
+        [SerializeField] private bool        _isBot;
 
         /// <summary>Follow-target для Cinemachine, доступен снаружи.</summary>
         public Transform CameraTarget => _cameraTarget;
+
+        public bool IsBot => _isBot;
+
+        public void MarkAsBot()
+        {
+            _isBot = true;
+        }
 
         [Inject] private GameModel _gameModel;
         [Inject] private CameraManager _cameraManager;
@@ -68,6 +76,19 @@ namespace NonameGame
             IsVisible          = true;
 
             PlayerName = _gameModel.PlayerName;
+
+            if (_isBot)
+            {
+                var rb = GetComponent<Rigidbody>();
+                if (rb != null)
+                    rb.isKinematic = false;
+
+                var nt = GetComponent<NetworkTransform>();
+                if (nt != null)
+                    nt.Teleport(transform.position, transform.rotation);
+
+                return;
+            }
             
             if (InGameManager.Instance != null)
             {
@@ -94,6 +115,9 @@ namespace NonameGame
 
         private IEnumerator WaitForInGameManager()
         {
+            if (_isBot)
+                yield break;
+
             float timeout = 10f, elapsed = 0f;
             while (InGameManager.Instance == null && elapsed < timeout)
             {
@@ -135,6 +159,7 @@ namespace NonameGame
         private void Update()
         {
             if (!HasInputAuthority) return;
+            if (_isBot) return;
             if (InGameManager.Instance == null ||
                 InGameManager.Instance.gameState != InGameManager.GameState.Waiting) return;
 

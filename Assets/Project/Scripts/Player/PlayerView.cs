@@ -91,6 +91,7 @@ namespace NonameGame
         // ─────────────────────────────────────────────────────────────────────
 
         private GameObject _spawnedSkinMesh; //ссылка для выгрузки
+        private BotAgent _botAgent;
 
         [System.Serializable]
         public class PlayerHoldPointData
@@ -111,6 +112,7 @@ namespace NonameGame
             if (weapon    == null) weapon        = GetComponent<PlayerWeapon>();
             if (pipeSlide == null) pipeSlide     = GetComponent<PlayerPipeSlide>();
             if (rb        == null) rb            = GetComponent<Rigidbody>();
+            _botAgent = GetComponent<BotAgent>();
 
             // Синхронизируем локальные зеркала со snapshot (для поздних клиентов)
             _prevJump  = NetJump;
@@ -188,7 +190,12 @@ namespace NonameGame
             bool falling = _fallingTicks >= fallDebounce;
 
             float speedNorm = 0f;
-            if (!flying && GetInput(out NetworkInputData data) && data.Move.sqrMagnitude > 0.01f && grounded)
+            if (_botAgent != null)
+            {
+                Vector3 horizontalVelocity = rb != null ? new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z) : Vector3.zero;
+                speedNorm = horizontalVelocity.magnitude > 0.5f && grounded ? 1f : 0f;
+            }
+            else if (!flying && GetInput(out NetworkInputData data) && data.Move.sqrMagnitude > 0.01f && grounded)
                 speedNorm = 1f;
 
             // Пишем в сетевые свойства — Fusion реплицирует их на все клиенты

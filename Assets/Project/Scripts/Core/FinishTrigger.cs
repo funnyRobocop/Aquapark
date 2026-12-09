@@ -17,6 +17,13 @@ namespace NonameGame
             if (player == null || player.HasFinished)
                 return;
 
+            var bot = player.GetComponent<BotAgent>();
+            if (bot != null)
+            {
+                bot.NotifyFinished();
+                return;
+            }
+
             if (InGameManager.Instance == null)
                 return;
 

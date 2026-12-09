@@ -68,6 +68,7 @@ namespace NonameGame
         // ── privates ────────────────────────────────────────────────────
         private Rigidbody        _rb;
         private CapsuleCollider  _col;
+        private IBotInputSource  _botInput;
         private float            _originalColliderHeight;
 
         private Vector3 _forward;
@@ -139,6 +140,7 @@ namespace NonameGame
             _rb = GetComponent<Rigidbody>();
             _rb.maxDepenetrationVelocity = 3f;
             _col = GetComponent<CapsuleCollider>();
+            _botInput = GetComponent<IBotInputSource>();
             _originalColliderHeight = _col.height;
 
             _rb.constraints  = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
@@ -150,7 +152,18 @@ namespace NonameGame
         public override void FixedUpdateNetwork()
         {
             if (!HasStateAuthority) return;
-            if (!GetInput(out NetworkInputData data)) return;
+
+            NetworkInputData data;
+            if (_botInput != null)
+            {
+                if (!_botInput.TryGetInput(Runner.DeltaTime, out data))
+                    return;
+            }
+            else if (!GetInput(out data))
+            {
+                return;
+            }
+
             if (InGameManager.Instance == null ||
                 InGameManager.Instance.gameState == InGameManager.GameState.ShowResults) return;
 
