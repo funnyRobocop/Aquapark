@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3363639498198696030}
   - component: {fileID: 6851971462147658277}
   - component: {fileID: 756147897604458528}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: CubeLeft (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48,7 +48,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -80,7 +80,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1630818323068198636}
   - component: {fileID: 5529066573424922726}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: CubeLeft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -134,8 +134,7 @@ GameObject:
   - component: {fileID: 554275477512528270}
   - component: {fileID: 4327972409890422173}
   - component: {fileID: 7493615847590277833}
-  - component: {fileID: 3037884832650962341}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: View
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -214,20 +213,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3037884832650962341
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 756825207703697831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ff6089d4b36a4a8c805bddeb86a194e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rotationAxis: 1
-  rotationSpeed: 200
 --- !u!1 &4401689599639315169
 GameObject:
   m_ObjectHideFlags: 0
@@ -239,7 +224,7 @@ GameObject:
   - component: {fileID: 6413222814718132431}
   - component: {fileID: 5348312106364266826}
   - component: {fileID: 8383923054112663845}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: RotatorBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -319,7 +304,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2188195637999717877}
   - component: {fileID: 1407057528896263260}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: CubeRight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -373,7 +358,7 @@ GameObject:
   - component: {fileID: 4845574962625529998}
   - component: {fileID: 4074643897811984299}
   - component: {fileID: 6289158111666644901}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: CubeRight (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -410,7 +395,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -442,7 +427,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6675005275155328978}
   - component: {fileID: 6082000754059543986}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
