@@ -10,8 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5651221923702948829}
   - component: {fileID: -7421839311069522995}
-  - component: {fileID: 7615926089927727765}
-  - component: {fileID: -9125537073840499889}
   m_Layer: 0
   m_Name: star_002
   m_TagString: Untagged
@@ -26,6 +24,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8567667338576954172}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -33,7 +32,6 @@ Transform:
   m_Children:
   - {fileID: 3239177738835839970}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &-7421839311069522995
 MonoBehaviour:
@@ -49,45 +47,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rotationAxis: 1
   rotationSpeed: 200
---- !u!114 &7615926089927727765
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8567667338576954172}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa612920df603384e888845d1b358568, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  scaleAxis: {x: 1, y: 1, z: 1}
-  scaleFactor: 2
-  duration: 2
-  useRandomDelay: 1
-  maxRandomDelay: 1
---- !u!114 &-9125537073840499889
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8567667338576954172}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfde33f68584c5442a4a1a50a640961c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveAxis: {x: 0, y: 1, z: 0}
-  moveDistance: 0.2
-  duration: 2
-  useRandomDelay: 1
-  maxRandomDelay: 1
 --- !u!1001 &3132648818103069705
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 5651221923702948829}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: b11a9f9c69a48f643bc1c868b321963e, type: 3}
@@ -134,11 +99,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b11a9f9c69a48f643bc1c868b321963e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 475df77cde3394a4390cb95e536a2fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: b11a9f9c69a48f643bc1c868b321963e, type: 3}
       propertyPath: m_Name
       value: star_002
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b11a9f9c69a48f643bc1c868b321963e, type: 3}
 --- !u!4 &3239177738835839970 stripped
 Transform:

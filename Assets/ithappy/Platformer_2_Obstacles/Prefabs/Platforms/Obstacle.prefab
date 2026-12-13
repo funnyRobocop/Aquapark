@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 192839283550745240}
-  - component: {fileID: 2541983997264600912}
   m_Layer: 0
   m_Name: Obstacle
   m_TagString: Untagged
@@ -52,23 +51,6 @@ Transform:
   - {fileID: 7387699129623605309}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2541983997264600912
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2219141043938733069}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfde33f68584c5442a4a1a50a640961c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveAxis: {x: 0, y: 0, z: 1}
-  moveDistance: 4
-  duration: 4
-  useRandomDelay: 1
-  maxRandomDelay: 1
 --- !u!1001 &866281068586599000
 PrefabInstance:
   m_ObjectHideFlags: 0
