@@ -85794,8 +85794,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 1422890247}
     m_Modifications:
     - target: {fileID: 539711910154660989, guid: 1ec625807a4ad644782249f6b29d90db, type: 3}
+      propertyPath: m_ForceMeshLod
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 539711910154660989, guid: 1ec625807a4ad644782249f6b29d90db, type: 3}
       propertyPath: m_StaticShadowCaster
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 539711910154660989, guid: 1ec625807a4ad644782249f6b29d90db, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4370135074597106247, guid: 1ec625807a4ad644782249f6b29d90db, type: 3}
       propertyPath: m_LocalPosition.x
@@ -104576,6 +104584,10 @@ PrefabInstance:
     - target: {fileID: 7328569422953552193, guid: 801889ae3bebf2744828e6ea8e6513c6, type: 3}
       propertyPath: m_StaticShadowCaster
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7328569422953552193, guid: 801889ae3bebf2744828e6ea8e6513c6, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
