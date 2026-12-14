@@ -11,7 +11,8 @@ Material:
   m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _RECEIVE_SHADOWS_OFF
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -25,12 +26,20 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-    - _BaseMap:
+    - _Albedo_RGB:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 2aaeca1560422f549811d397eba8ef72, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
         m_Texture: {fileID: 2800000, guid: d3aeed68198f3804a8880faa318e3066, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Caustics_Map:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -50,10 +59,30 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 2aaeca1560422f549811d397eba8ef72, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskCaustics:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskFoam:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskSurface:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Normal_Map:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -66,6 +95,10 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WaterTexture:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -86,42 +119,86 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
+    - _AmbientFresnel: 1
+    - _BUILTIN_QueueControl: -1
+    - _BUILTIN_QueueOffset: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BumpScale: 1
+    - _Caustics_Enabled: 1
+    - _Caustics_Opacity: 1
+    - _Caustics_Scale: 0.05
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _Cull: 2
     - _Cutoff: 0.5
+    - _Depth: 1
+    - _Depth_Strength: 0.15
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
+    - _Distortion_Scale: 500
+    - _Distortion_Speed: 0.0001
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
+    - _FoamAmount: 0.5
+    - _FoamCutoff: 0.5
+    - _Foam_Enabled: 1
+    - _Foam_Noise_Amplitude: 0.2
+    - _Foam_Noise_Scale: 200
+    - _Foam_Size: 0
+    - _Foam_Speed: 0.01
+    - _Frequency: 4
     - _GlossMapScale: 1
     - _Glossiness: 0.4472136
     - _GlossyReflections: 1
+    - _Influence: 1
+    - _IsCaustics: 1
+    - _IsFoam: 1
+    - _MaxY: 1
     - _Metallic: 0
+    - _Mettalic: 0
+    - _MinY: 0
     - _Mode: 0
+    - _NormalStrength: 1
+    - _Normal_Strength: 0.3
     - _OcclusionStrength: 1
     - _Parallax: 0.02
     - _QueueOffset: 0
-    - _ReceiveShadows: 1
+    - _ReceiveShadows: 0
+    - _Refraction: 0.03
+    - _Refraction_Enabled: 0
+    - _Refraction_Strength: 0.147
     - _Smoothness: 0.4472136
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
+    - _SurfaceOpacity: 1
     - _UVSec: 0
+    - _Water_Texture_Opacity: 1
+    - _WaveSize: 0.3
+    - _WaveSize2: 0.15
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
+    - _Amplitude: {r: 0.2, g: 0.2, b: 0.2, a: 0}
     - _BaseColor: {r: 0.98390186, g: 0.26100624, b: 1, a: 1}
     - _Color: {r: 0.9839018, g: 0.2610062, b: 1, a: 1}
+    - _ColorAmbient: {r: 0.9, g: 0.9, b: 1, a: 1}
+    - _ColorDeep: {r: 0.09999997, g: 0.19999996, b: 0.9, a: 1}
+    - _ColorFoam: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorShallow: {r: 0.09999997, g: 0.09999997, b: 0.7, a: 1}
+    - _ColorSurface: {r: 0.9, g: 0.9, b: 0.9, a: 1}
+    - _Deep_Color: {r: 0, g: 0, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+    - _Surface_Color: {r: 0, g: 0, b: 0, a: 0}
+    - _Water_Texture_Movement: {r: 0, g: 0, b: 0, a: 0}
+    - _WaveSpeed: {r: 0, g: 0, b: 0, a: 0}
+    - _WaveSpeed2: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &5228433590025203867
