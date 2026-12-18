@@ -14,15 +14,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0dd1d6f38e17cb045b8b772f0e367af1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 298.7871
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0dd1d6f38e17cb045b8b772f0e367af1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.8260748
+      value: -11.170735
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0dd1d6f38e17cb045b8b772f0e367af1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 90.590805
+      value: -24.002556
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0dd1d6f38e17cb045b8b772f0e367af1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0dd1d6f38e17cb045b8b772f0e367af1, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -1.7112914e-15
+      value: -6.123233e-17
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0dd1d6f38e17cb045b8b772f0e367af1, type: 3}
       propertyPath: m_LocalRotation.y
@@ -38,7 +38,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0dd1d6f38e17cb045b8b772f0e367af1, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.000000021855694
+      value: -0.00000004371139
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0dd1d6f38e17cb045b8b772f0e367af1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -55,6 +55,10 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 0dd1d6f38e17cb045b8b772f0e367af1, type: 3}
       propertyPath: m_CastShadows
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 0dd1d6f38e17cb045b8b772f0e367af1, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 0dd1d6f38e17cb045b8b772f0e367af1, type: 3}
       propertyPath: m_StaticShadowCaster
@@ -104,6 +108,6 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 9104416068273222687, guid: 0dd1d6f38e17cb045b8b772f0e367af1, type: 3}
