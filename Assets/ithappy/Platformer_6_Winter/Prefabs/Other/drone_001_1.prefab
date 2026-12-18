@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4366732794597601483}
+  - component: {fileID: 7040448314922971594}
   m_Layer: 0
   m_Name: drone_001_1
   m_TagString: Untagged
@@ -23,6 +24,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4208214678217492084}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -30,13 +32,29 @@ Transform:
   m_Children:
   - {fileID: 7038026160057454022}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7040448314922971594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4208214678217492084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 538b1ca7712fc5d46a5f52311064cf1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NonameGame.DroneHover
+  positionAmount: {x: 0.2, y: 0.15, z: 0.2}
+  positionSpeed: 1.5
+  rotationAmount: {x: 5, y: 3, z: 5}
+  rotationSpeed: 2
 --- !u!1001 &74832491885674393
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 4366732794597601483}
     m_Modifications:
     - target: {fileID: 6964196981138862687, guid: 8392a58ea7ba08e4c97eb81f1c74ae50, type: 3}
@@ -87,45 +105,38 @@ PrefabInstance:
       propertyPath: m_Name
       value: drone_001
       objectReference: {fileID: 0}
+    - target: {fileID: 8137688541799827760, guid: 8392a58ea7ba08e4c97eb81f1c74ae50, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6964196981138862687, guid: 8392a58ea7ba08e4c97eb81f1c74ae50, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1950121654255955340}
+    - targetCorrespondingSourceObject: {fileID: 6964196981138862687, guid: 8392a58ea7ba08e4c97eb81f1c74ae50, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1242710362934065167}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8392a58ea7ba08e4c97eb81f1c74ae50, type: 3}
 --- !u!4 &7038026160057454022 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6964196981138862687, guid: 8392a58ea7ba08e4c97eb81f1c74ae50, type: 3}
   m_PrefabInstance: {fileID: 74832491885674393}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &7703344681522943868 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7777185411756026085, guid: 8392a58ea7ba08e4c97eb81f1c74ae50, type: 3}
-  m_PrefabInstance: {fileID: 74832491885674393}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &2416199544885494786
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7703344681522943868}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 98812708525e7424c91a47435592f8fc, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1001 &998507997742618104
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 7038026160057454022}
     m_Modifications:
+    - target: {fileID: 468510874977633051, guid: 807394a2eea65904b8849d9b5d115558, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1642495498955585652, guid: 807394a2eea65904b8849d9b5d115558, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -175,37 +186,44 @@ PrefabInstance:
       value: drone_propeller_001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2125840142296720078, guid: 807394a2eea65904b8849d9b5d115558, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3096043197113813104}
   m_SourcePrefab: {fileID: 100100000, guid: 807394a2eea65904b8849d9b5d115558, type: 3}
 --- !u!1 &1178792890466924342 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2125840142296720078, guid: 807394a2eea65904b8849d9b5d115558, type: 3}
   m_PrefabInstance: {fileID: 998507997742618104}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &203604009646225354
-Animator:
-  serializedVersion: 4
+--- !u!114 &3096043197113813104
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1178792890466924342}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 78710b98038585141900cfbec695fefd, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f213c49f983146048980a8a20c9ec562, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NonameGame.LocalRotator
+  rotationSpeed: 150
+  clockWise: 1
+  rotationAxis: {x: 0, y: 1, z: 0}
+--- !u!4 &1950121654255955340 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1642495498955585652, guid: 807394a2eea65904b8849d9b5d115558, type: 3}
+  m_PrefabInstance: {fileID: 998507997742618104}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1842818116319197320
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 7038026160057454022}
     m_Modifications:
     - target: {fileID: 280964258375522877, guid: c3d92b2c2b59dbd4f9289866c74bad9e, type: 3}
@@ -256,5 +274,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1794354534292814824, guid: c3d92b2c2b59dbd4f9289866c74bad9e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c3d92b2c2b59dbd4f9289866c74bad9e, type: 3}
+--- !u!4 &1242710362934065167 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 625436494256767111, guid: c3d92b2c2b59dbd4f9289866c74bad9e, type: 3}
+  m_PrefabInstance: {fileID: 1842818116319197320}
+  m_PrefabAsset: {fileID: 0}
