@@ -16,8 +16,10 @@ namespace NonameGame
         
         [Inject] private GameModel _gameModel;
         [Inject] private LoadingUI _loadingUI;
-        
+
         private bool _isLoading;
+
+        public int FirstLevelBuildIndex { get => levelBuildIndexes[0]; }
 
         public override void Spawned()
         {

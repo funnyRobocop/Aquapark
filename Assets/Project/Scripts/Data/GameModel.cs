@@ -31,7 +31,24 @@ namespace NonameGame
 
         [Inject] private AchievementsConfig _achievementsConfig;
 
-        public int LevelIndex { get; set; } = 1;
+        private int levelIndex;
+
+        public int LevelIndex
+        {
+            get
+            {
+                if (levelIndex <= 0 || levelIndex >= _achievementsConfig.LevelRewards.Count)
+                {
+                    Debug.LogWarning($"LevelIndex {levelIndex} is out of bounds. Resetting to 1.");
+                    levelIndex = MatchManager.Instance?.FirstLevelBuildIndex ?? 1;
+                }
+
+                Debug.Log($"LevelIndex {levelIndex}");
+                return levelIndex;
+            }
+
+            set => levelIndex = value;
+        }
         public int SessionKickCount { get; set; }
         public int SessionThrowCount { get; set; }
         public int SessionGoldCount { get; set; }
