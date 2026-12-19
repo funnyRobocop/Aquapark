@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
+using UnityEngine.SceneManagement;
 using VContainer;
 using VContainer.Unity;
 using YG;
@@ -37,9 +38,9 @@ namespace NonameGame
         {
             get
             {
-                if (levelIndex <= 0 || levelIndex >= _achievementsConfig.LevelRewards.Count)
+                if (levelIndex <= 0 || levelIndex >= SceneManager.sceneCountInBuildSettings)
                 {
-                    Debug.LogWarning($"LevelIndex {levelIndex} is out of bounds. Resetting to 1.");
+                    Debug.LogWarning($"LevelIndex {levelIndex} is out of bounds. Resetting to first level.");
                     levelIndex = MatchManager.Instance?.FirstLevelBuildIndex ?? 1;
                 }
 

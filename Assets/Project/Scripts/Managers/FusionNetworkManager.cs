@@ -112,8 +112,11 @@ namespace NonameGame
             PhotonAppSettings.Global.AppSettings.FixedRegion = region;
             PhotonAppSettings.Global.AppSettings.AppVersion  = appVersion;
 
+            int initialLevelBuildIndex = ResolveInitialLevelBuildIndex(callbacks);
+            _gameModel.LevelIndex = initialLevelBuildIndex;
+
             NetworkSceneInfo sceneInfo = new NetworkSceneInfo();
-            sceneInfo.AddSceneRef(SceneRef.FromIndex(_gameModel.LevelIndex), LoadSceneMode.Additive, activeOnLoad: true);
+            sceneInfo.AddSceneRef(SceneRef.FromIndex(initialLevelBuildIndex), LoadSceneMode.Additive, activeOnLoad: true);
 
             var objectProvider = new VContainerFusionObjectProvider(() =>
             {
@@ -150,6 +153,18 @@ namespace NonameGame
             }
 
             _loadingUI?.Hide();
+        }
+
+        private int ResolveInitialLevelBuildIndex(RunnerCallbacks callbacks)
+        {
+            if (callbacks != null && callbacks.matchManagerPrefab != null)
+            {
+                var matchManager = callbacks.matchManagerPrefab.GetComponent<MatchManager>();
+                if (matchManager != null)
+                    return matchManager.FirstLevelBuildIndex;
+            }
+
+            return _gameModel.LevelIndex;
         }
 
         /// <summary>
