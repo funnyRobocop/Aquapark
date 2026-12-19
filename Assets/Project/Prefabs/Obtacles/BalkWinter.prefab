@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5611896255660435262}
   - component: {fileID: 4801265170561072124}
   - component: {fileID: 5023493117609841152}
+  - component: {fileID: 1671773764743546164}
   m_Layer: 12
   m_Name: View
   m_TagString: Untagged
@@ -90,6 +91,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1671773764743546164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252042172695724349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c159ec56bdf6674ba48bd78b1d68c43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NonameGame.Rotator
+  rotationSpeed: 90
+  timeOffset: 0
+  rotationAxis: {x: 0, y: 0, z: 1}
 --- !u!1 &2997652376798904519
 GameObject:
   m_ObjectHideFlags: 0
@@ -170,7 +186,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1941344162184620494}
-  - component: {fileID: 1659788736372678634}
   - component: {fileID: 4864590446435002907}
   - component: {fileID: 1177070753893042482}
   m_Layer: 12
@@ -197,21 +212,6 @@ Transform:
   - {fileID: 4965418842496339988}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1659788736372678634
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8473209107144213046}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c159ec56bdf6674ba48bd78b1d68c43, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NonameGame.Rotator
-  rotationSpeed: 90
-  timeOffset: 0
-  rotationAxis: {x: 0, y: 0, z: 1}
 --- !u!136 &4864590446435002907
 CapsuleCollider:
   m_ObjectHideFlags: 0
