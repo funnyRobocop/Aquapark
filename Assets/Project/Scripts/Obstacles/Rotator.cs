@@ -9,6 +9,9 @@ namespace NonameGame
         [SerializeField] private float timeOffset = 0f;
         [SerializeField] private Vector3 rotationAxis = Vector3.up;
 
+        public float RotationSpeed => rotationSpeed;
+        public Vector3 RotationAxis => rotationAxis;
+
         private Quaternion _startLocalRotation;
         private Rigidbody _rb;
 
