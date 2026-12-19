@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using VContainer;
 
@@ -30,8 +32,9 @@ namespace NonameGame
         [SerializeField] public StartingPointBehaviour[] startingPoints;
         [SerializeField] private CheckpointTrigger[] checkpointTriggers;
         [SerializeField] private CameraManager _cameraManager;
-        [SerializeField] private GameObject _airObjects; 
-        
+        [SerializeField] private GameObject _airObjects;
+        [SerializeField] private GameObject _globalVolume;
+
         [Header("Throwable Items")]
         [SerializeField] private ThrowableItem[] _throwableItems;
 
@@ -175,10 +178,23 @@ namespace NonameGame
                 }
             }
 
+            if (_gameModel.LevelIndex == 5 && _gameModel.Settings.Quality == (int)QualityType.High)
+            {
+                SetHDR(true);
+            }
+            else
+            {
+                SetHDR(false);
+            }
+
             //Настройки качества
             if (_gameModel.Settings.Quality != (int)QualityType.High)
             {
-                Destroy(_airObjects);
+                if (_airObjects != null)
+                    Destroy(_airObjects);
+
+                if (_globalVolume != null)
+                    Destroy(_globalVolume);
             }
 
             if (_gameModel.Settings.Quality == (int)QualityType.Low)
@@ -192,6 +208,15 @@ namespace NonameGame
             }
 
             UpdateLocalizedStrings();
+        }
+        
+        public void SetHDR(bool enable)
+        {
+            // Получаем текущий активный URP Asset (с учетом Quality Settings)
+            if (GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset urpAsset)
+            {
+                urpAsset.supportsHDR = enable;
+            }
         }
 
         public override void Despawned(NetworkRunner runner, bool hasState)

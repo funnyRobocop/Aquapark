@@ -12061,10 +12061,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: BlockWinter (7)
       objectReference: {fileID: 0}
-    - target: {fileID: 5642189991874800787, guid: 88cb0ef7fee6be0459c4b04f49fdff5d, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -27926,14 +27922,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: BumperWinter
       objectReference: {fileID: 0}
-    - target: {fileID: 7435083854334359917, guid: 826461f160c783849b4e1f18eef58469, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
-    - target: {fileID: 8188340869798475637, guid: 826461f160c783849b4e1f18eef58469, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -31843,6 +31831,55 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3631621598054629029, guid: 99550f46d503c6a4fa23ab460b6d67ee, type: 3}
   m_PrefabInstance: {fileID: 1235660417}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1239142745
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1239142747}
+  - component: {fileID: 1239142746}
+  m_Layer: 0
+  m_Name: Global Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1239142746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1239142745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 0254fc9648a27a54c83731cf22ae4db0, type: 2}
+--- !u!4 &1239142747
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1239142745}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1239989075
 GameObject:
   m_ObjectHideFlags: 0
@@ -43708,6 +43745,7 @@ MonoBehaviour:
   - {fileID: 4710961544329315895}
   _cameraManager: {fileID: 2031161579}
   _airObjects: {fileID: 2092878153}
+  _globalVolume: {fileID: 1239142745}
   _throwableItems:
   - {fileID: 96516510177339818}
   - {fileID: 1622211429}
@@ -51446,7 +51484,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 726249767969053520, guid: 06cd1001c45438547b3015af1e0f1a27, type: 3}
       propertyPath: m_RenderPostProcessing
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 854843060950070728, guid: 06cd1001c45438547b3015af1e0f1a27, type: 3}
       propertyPath: m_IsActive
@@ -64321,3 +64359,4 @@ SceneRoots:
   - {fileID: 1190066704}
   - {fileID: 640333798}
   - {fileID: 526688795}
+  - {fileID: 1239142747}
