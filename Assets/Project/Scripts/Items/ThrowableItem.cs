@@ -20,12 +20,16 @@ namespace NonameGame
         [Networked] public PlayerRef HeldBy { get; set; }
         /// <summary>Кто бросил предмет — сохраняется до приземления для подсчёта ThrowCount.</summary>
         [Networked] public PlayerRef ThrownBy { get; set; }
+        [Networked] public NetworkBool IsInPool { get; set; }
 
         private Rigidbody _rb;
         private Collider _col;
         private NetworkTransform _nt;
 
         private Vector3 _initialPosition;
+        private Vector3 _initialLocalPosition;
+        private Quaternion _initialLocalRotation;
+        private bool _isPoolItem;
         
         [Inject] private GameModel _gameModel;
 
@@ -35,6 +39,139 @@ namespace NonameGame
             _col = GetComponent<Collider>();
             _nt = GetComponent<NetworkTransform>();
             _initialPosition = transform.position;
+            _initialLocalPosition = transform.localPosition;
+            _initialLocalRotation = transform.localRotation;
+            _isPoolItem = GetComponentInParent<Shooter>() != null;
+
+            if (_isPoolItem && HasStateAuthority)
+                IsInPool = true;
+        }
+
+        public void HideForPoolBeforeSpawn()
+        {
+            CacheComponents();
+            if (_rb != null)
+            {
+                _rb.isKinematic = true;
+                _rb.linearVelocity = Vector3.zero;
+                _rb.angularVelocity = Vector3.zero;
+            }
+            if (_col != null)
+                _col.enabled = false;
+            SetRenderersEnabled(false);
+        }
+
+        public void EnterPoolLocal()
+        {
+            CacheComponents();
+            if (_rb != null)
+            {
+                _rb.isKinematic = true;
+                _rb.linearVelocity = Vector3.zero;
+                _rb.angularVelocity = Vector3.zero;
+            }
+            transform.localPosition = _initialLocalPosition;
+            transform.localRotation = _initialLocalRotation;
+            gameObject.SetActive(false);
+        }
+
+        public void LeavePoolLocal()
+        {
+            if (!gameObject.activeSelf)
+                gameObject.SetActive(true);
+            EnableComponentsForActive();
+        }
+
+        public void ForceActiveFromPool()
+        {
+            if (!gameObject.activeSelf)
+                gameObject.SetActive(true);
+            EnableComponentsForActive();
+        }
+
+        public bool FireFromShooter(Vector3 worldPosition, Quaternion worldRotation, Vector3 force)
+        {
+            if (!HasStateAuthority || !_isPoolItem)
+                return false;
+
+            IsHeld = false;
+            IsAirborneThrown = true;
+            HeldBy = default;
+            ThrownBy = default;
+            IsInPool = false;
+
+            LeavePoolLocal();
+
+            if (_nt != null)
+            {
+                _nt.enabled = true;
+                _nt.Teleport(worldPosition, worldRotation);
+            }
+            else
+            {
+                transform.SetPositionAndRotation(worldPosition, worldRotation);
+            }
+
+            if (_rb != null)
+            {
+                _rb.isKinematic = false;
+                _rb.linearVelocity = Vector3.zero;
+                _rb.angularVelocity = Vector3.zero;
+                _rb.AddForce(force, ForceMode.VelocityChange);
+            }
+
+            return true;
+        }
+
+        private void CacheComponents()
+        {
+            if (_rb == null) _rb = GetComponent<Rigidbody>();
+            if (_col == null) _col = GetComponent<Collider>();
+            if (_nt == null) _nt = GetComponent<NetworkTransform>();
+        }
+
+        private void EnableComponentsForActive()
+        {
+            CacheComponents();
+            SetRenderersEnabled(true);
+            if (_col != null) _col.enabled = true;
+            if (_nt != null) _nt.enabled = true;
+            if (_rb != null)
+            {
+                _rb.isKinematic = false;
+                _rb.linearVelocity = Vector3.zero;
+                _rb.angularVelocity = Vector3.zero;
+            }
+        }
+
+        private void SetRenderersEnabled(bool enabled)
+        {
+            foreach (var r in GetComponentsInChildren<Renderer>(true))
+                r.enabled = enabled;
+        }
+
+        private void ReturnToPool()
+        {
+            if (!HasStateAuthority || !_isPoolItem)
+                return;
+
+            IsHeld = false;
+            IsAirborneThrown = false;
+            HeldBy = default;
+            ThrownBy = default;
+            IsInPool = true;
+            EnterPoolLocal();
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (!HasStateAuthority || !_isPoolItem || IsHeld)
+                return;
+
+            if (other.GetComponentInParent<KillZone>() == null)
+                return;
+
+            ReturnToPool();
         }
 
         [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
