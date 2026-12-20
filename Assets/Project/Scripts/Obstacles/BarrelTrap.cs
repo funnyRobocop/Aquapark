@@ -10,6 +10,8 @@ namespace NonameGame
         [Header("Объекты")]
         [SerializeField] private Transform platform;
         [SerializeField] private Transform visual;
+        [SerializeField] private Transform visualFull;
+        [SerializeField] private Transform visualBroken;
 
         [Header("Настройки движения")]
         [SerializeField] private float sinkDistance = 3f;
@@ -154,17 +156,37 @@ namespace NonameGame
             }
         }
 
+        private void ApplyVisualState(float elapsed)
+        {
+            if (visualBroken == null)
+                return;
+
+            bool showBroken = elapsed >= 0f && elapsed < shakeDuration;
+            bool showFull = elapsed < 0f || elapsed >= shakeDuration + sinkDuration;
+
+            if (visualFull != null)
+            {
+                if (visualFull.gameObject.activeSelf != showFull)
+                    visualFull.gameObject.SetActive(showFull);
+            }
+
+            if (visualBroken.gameObject.activeSelf != showBroken)
+                visualBroken.gameObject.SetActive(showBroken);
+        }
+
         public override void Render()
         {
             float elapsed = CycleStartTime >= 0f
                 ? NetworkTime - CycleStartTime
                 : -1f;
 
+            ApplyVisualState(elapsed);
+
             float sinkProgress = 0f;
 
             // 1. Тряска перед падением
             if (visual != null)
-            {
+            {                
                 Vector3 shakeOffset = Vector3.zero;
 
                 if (elapsed >= 0f && elapsed < shakeDuration)
