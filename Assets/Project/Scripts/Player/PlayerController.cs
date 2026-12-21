@@ -70,6 +70,9 @@ namespace NonameGame
         private CapsuleCollider  _col;
         private IBotInputSource  _botInput;
         private float            _originalColliderHeight;
+        private int              _originalColliderDirection;
+        private Vector3          _originalColliderCenter;
+        private bool             _dashColliderApplied;
 
         private Vector3 _forward;
         private Vector3 _globalForward;
@@ -100,6 +103,7 @@ namespace NonameGame
         private float _launchLockTimer;
 
         private NetworkBool  _hasDashedInAir { get; set; }
+        private NetworkBool  _isDashColliderHorizontal { get; set; }
         private TickTimer    _dashTimer      { get; set; }
         public  TickTimer    _stunTimer      { get; set; }
         private Vector3      _dashDir        { get; set; }
@@ -142,6 +146,9 @@ namespace NonameGame
             _col = GetComponent<CapsuleCollider>();
             _botInput = GetComponent<IBotInputSource>();
             _originalColliderHeight = _col.height;
+            _originalColliderDirection = _col.direction;
+            _originalColliderCenter = _col.center;
+            _dashColliderApplied = false;
 
             _rb.constraints  = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
             _rb.interpolation = RigidbodyInterpolation.Interpolate;
@@ -152,6 +159,12 @@ namespace NonameGame
         public override void FixedUpdateNetwork()
         {
             if (!HasStateAuthority) return;
+
+            if (_dashColliderApplied && _dashTimer.ExpiredOrNotRunning(Runner))
+            {
+                _isDashColliderHorizontal = false;
+                ApplyDashCollider(false);
+            }
 
             NetworkInputData data;
             if (_botInput != null)
@@ -333,7 +346,39 @@ namespace NonameGame
                 _rb.AddForce(dir.normalized * dashForce, ForceMode.Impulse);
                 _view.PlayDash();
                 _dashDir = dir;
+
+                _isDashColliderHorizontal = true;
+                ApplyDashCollider(true);
             }
+        }
+
+        private void ApplyDashCollider(bool horizontal)
+        {
+            if (_col == null)
+                return;
+
+            if (horizontal)
+            {
+                _col.direction = 2; // Z-Axis
+                float bottom = _originalColliderCenter.y - _originalColliderHeight * 0.5f;
+                _col.center = new Vector3(
+                    _originalColliderCenter.x,
+                    bottom + _col.radius,
+                    _originalColliderCenter.z);
+            }
+            else
+            {
+                _col.direction = _originalColliderDirection;
+                _col.center = _originalColliderCenter;
+            }
+
+            _dashColliderApplied = horizontal;
+        }
+
+        public override void Render()
+        {
+            if (_dashColliderApplied != _isDashColliderHorizontal)
+                ApplyDashCollider(_isDashColliderHorizontal);
         }
 
         // ================================================================
