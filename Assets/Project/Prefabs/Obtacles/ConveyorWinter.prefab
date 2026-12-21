@@ -223,7 +223,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3965709380686882753}
-  - component: {fileID: 34228205361885451}
+  - component: {fileID: 5817716347268687588}
   - component: {fileID: 7687530506656957048}
   m_Layer: 0
   m_Name: ConveyorWinter
@@ -248,7 +248,7 @@ Transform:
   - {fileID: 1226872766008552861}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
---- !u!114 &34228205361885451
+--- !u!114 &5817716347268687588
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -257,11 +257,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 5953337485925098424}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e82cc0b048cc29244a79c871fbb48718, type: 3}
+  m_Script: {fileID: 11500000, guid: b6f2aa3a157f62f4e83fdeb7ae9d58bb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NonameGame.ConveyorBelt
+  m_EditorClassIdentifier: Assembly-CSharp::NonameGame.Conveyor
   localDirection: {x: 0, y: 0, z: -1}
   speed: 6
+  isTrigger: 0
 --- !u!65 &7687530506656957048
 BoxCollider:
   m_ObjectHideFlags: 0

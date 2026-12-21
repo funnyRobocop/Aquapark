@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace NonameGame
 {
-    public class ConveyorBelt : MonoBehaviour
+    public class Balk : MonoBehaviour
     {
         [Header("Настройки конвейера")]
         [Tooltip("Направление и скорость в локальных координатах объекта (например, (1, 0, 0) для оси X)")]
