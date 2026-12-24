@@ -5,12 +5,8 @@ namespace NonameGame
 {
     public class TrampolineSensor : MonoBehaviour
     {
-        private Trampoline _trampoline;
+        [SerializeField] private Trampoline _trampoline;
 
-        private void Awake()
-        {
-            _trampoline = transform.parent.GetComponent<Trampoline>();
-        }
 
         private void OnTriggerEnter(Collider other)
         {
@@ -28,7 +24,7 @@ namespace NonameGame
             if (rb.transform == _trampoline.transform)
                 return;
 
-            _trampoline.Add(rb, rb.linearVelocity.y);
+            _trampoline.Add(rb);
         }
 
         private void OnTriggerExit(Collider other)
