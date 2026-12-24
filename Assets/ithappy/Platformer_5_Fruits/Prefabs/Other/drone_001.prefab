@@ -125,8 +125,31 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3345168136591171091, guid: c2a1ef6cea968754ab12bac4dba3ba42, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7527855453634004020}
   m_SourcePrefab: {fileID: 100100000, guid: c2a1ef6cea968754ab12bac4dba3ba42, type: 3}
+--- !u!1 &8609212300226736051 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3345168136591171091, guid: c2a1ef6cea968754ab12bac4dba3ba42, type: 3}
+  m_PrefabInstance: {fileID: 6419454982198194592}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7527855453634004020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609212300226736051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f213c49f983146048980a8a20c9ec562, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NonameGame.LocalRotator
+  rotationSpeed: 150
+  clockWise: 1
+  rotationAxis: {x: 0, y: 1, z: 0}
 --- !u!4 &8949145408756544777 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2677315343848342697, guid: c2a1ef6cea968754ab12bac4dba3ba42, type: 3}
@@ -197,10 +220,34 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 00350fa93b0326b47a5d372c1a150bbc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1010595641516360847}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 00350fa93b0326b47a5d372c1a150bbc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 222351675499910275}
   m_SourcePrefab: {fileID: 100100000, guid: 00350fa93b0326b47a5d372c1a150bbc, type: 3}
 --- !u!4 &7417052852747129902 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 00350fa93b0326b47a5d372c1a150bbc, type: 3}
   m_PrefabInstance: {fileID: 7017755253927261125}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7900856263024184980 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 00350fa93b0326b47a5d372c1a150bbc, type: 3}
+  m_PrefabInstance: {fileID: 7017755253927261125}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &222351675499910275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7900856263024184980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 538b1ca7712fc5d46a5f52311064cf1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NonameGame.DroneHover
+  positionAmount: {x: 0.2, y: 0.15, z: 0.2}
+  positionSpeed: 1.5
+  rotationAmount: {x: 5, y: 3, z: 5}
+  rotationSpeed: 2
