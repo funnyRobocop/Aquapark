@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3468786877418837762}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RotatorSmallWinter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -82,6 +82,9 @@ MonoBehaviour:
   upwardBoost: 0
   cooldownTime: 0.35
   playerTag: Player
+  view: {fileID: 0}
+  viewScale: 1.1
+  viewScaleSpeed: 5
 --- !u!136 &3007708338893456607
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -119,7 +122,7 @@ GameObject:
   - component: {fileID: 2584683062090095807}
   - component: {fileID: 8545972868466191876}
   - component: {fileID: 5411564142569139602}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -264,7 +267,7 @@ GameObject:
   - component: {fileID: 2074477781920345832}
   - component: {fileID: 4726127710351713573}
   - component: {fileID: 474686186539120774}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: View
   m_TagString: Untagged
   m_Icon: {fileID: 0}
