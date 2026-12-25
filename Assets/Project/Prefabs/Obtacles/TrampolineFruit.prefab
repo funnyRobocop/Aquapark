@@ -51,7 +51,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2074237727990287166
 Transform:
   m_ObjectHideFlags: 0
@@ -197,10 +197,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c05a150fbcc528345ac8beb0187980b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NonameGame.Trampoline
-  bounceStrength: 10
+  bounceStrength: 16
+  viewScale: 1.1
+  viewScaleSpeed: 0.1
   controlLockTime: 0
   playerTag: Player
-  view: {fileID: 8408629246206868912}
+  view: {fileID: 1013781143120503398}
   localBounceAxis: {x: 0, y: 1, z: 0}
   extraUpwardLift: 0
 --- !u!1 &8408629246206868912
@@ -220,7 +222,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &1013781143120503398
 Transform:

@@ -8,9 +8,11 @@ namespace NonameGame
     {
         [Header("Настройки батута")]
         [SerializeField] private float bounceStrength = 2f;
+        [SerializeField] private float viewScale = 1.1f;
+        [SerializeField] private float viewScaleSpeed = 5f;
         [SerializeField] private float controlLockTime = 0.35f;
         [SerializeField] private string playerTag = "Player";
-        [SerializeField] private GameObject view;
+        [SerializeField] private Transform view;
 
         [Header("Направление вылета")]
         [Tooltip("Локальная ось объекта, перпендикулярная поверхности батута (обычно (0, 1, 0))")]
@@ -19,7 +21,12 @@ namespace NonameGame
         [SerializeField] private float extraUpwardLift = 0.25f;
 
         private readonly List<Rigidbody> _rigidbodies = new List<Rigidbody>();
-        
+        private float initViewScale; 
+
+        void Awake()
+        {
+            initViewScale = view.transform.localScale.x;
+        }
 
         private void OnCollisionEnter(Collision collision)
         {
@@ -34,24 +41,39 @@ namespace NonameGame
                 return;
 
             var netObj = rb.GetComponentInParent<NetworkObject>();
-            if (netObj == null || !netObj.HasStateAuthority)
+            if (netObj == null)
                 return;
 
-            // Вычисляем вектор строго перпендикулярно наклону шляпки батута
-            Vector3 bounceDir = transform.TransformDirection(localBounceAxis.normalized);
-            bounceDir += Vector3.up * extraUpwardLift;
-            bounceDir.Normalize();
-
-            Vector3 launchVelocity = bounceDir * bounceStrength;
-
-            var controller = rb.GetComponentInParent<PlayerController>();
-            if (controller != null)
+            if (netObj.HasStateAuthority)
             {
-                controller.LaunchFromTrampoline(launchVelocity, controlLockTime);
+                // Вычисляем вектор строго перпендикулярно наклону шляпки батута
+                Vector3 bounceDir = transform.TransformDirection(localBounceAxis.normalized);
+                bounceDir += Vector3.up * extraUpwardLift;
+                bounceDir.Normalize();
+
+                Vector3 launchVelocity = bounceDir * bounceStrength;
+
+                var controller = rb.GetComponentInParent<PlayerController>();
+                if (controller != null)
+                {
+                    controller.LaunchFromTrampoline(launchVelocity, controlLockTime);
+                }
+                else
+                {
+                    rb.linearVelocity = launchVelocity;
+                }
             }
-            else
+
+            if (view != null)
+                view.localScale = Vector3.one * initViewScale * viewScale;
+        }
+        
+        void Update()
+        {
+            if (view.localScale.x > initViewScale)
             {
-                rb.linearVelocity = launchVelocity;
+                var scale = view.localScale.x - Time.deltaTime * viewScaleSpeed;
+                view.localScale = Vector3.one * scale;
             }
         }
 
