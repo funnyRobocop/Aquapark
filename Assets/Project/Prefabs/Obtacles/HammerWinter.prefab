@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2157568804284249351}
   - component: {fileID: 3162674901111965605}
   - component: {fileID: 8141576062555871454}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: obstacle_11_002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -252,7 +252,7 @@ GameObject:
   - component: {fileID: 8508590149295031799}
   - component: {fileID: 3856469211167221682}
   - component: {fileID: 8660728422093211025}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: View
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -381,6 +381,9 @@ MonoBehaviour:
   upwardBoost: 0.05
   cooldownTime: 0.35
   playerTag: Player
+  view: {fileID: 0}
+  viewScale: 1.1
+  viewScaleSpeed: 5
 --- !u!136 &4674877888687058594
 CapsuleCollider:
   m_ObjectHideFlags: 0
