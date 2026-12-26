@@ -13,18 +13,18 @@ namespace NonameGame
         [SerializeField] private float cooldownTime = 0.5f;
         [SerializeField] private string playerTag = "Player";
         [SerializeField] private Transform view;
-        [SerializeField] private float viewScale = 1.1f;
-        [SerializeField] private float viewScaleSpeed = 5f;
+        [SerializeField] private float viewScale = 1.2f;
+        [SerializeField] private float viewScaleSpeed = 10f;
 
         private readonly HashSet<NetworkId> _cooldownIds = new HashSet<NetworkId>();
         private CapsuleCollider _capsuleCollider;
-        private float initViewScale;
+        private Vector3 _initialViewScale;
 
         private void Awake()
         {
             _capsuleCollider = GetComponent<CapsuleCollider>();
             if (view != null)
-                initViewScale = view.transform.localScale.x;
+                _initialViewScale = view.localScale;
         }
 
         private void OnTriggerEnter(Collider other)
@@ -40,12 +40,9 @@ namespace NonameGame
         void Update()
         {
             if (view == null) return;
-            
-            if (view.localScale.x > initViewScale)
-            {
-                var scale = view.localScale.x - Time.deltaTime * viewScaleSpeed;
-                view.localScale = Vector3.one * scale;
-            }
+
+            float t = (Mathf.Sin(Time.time * viewScaleSpeed) + 1f) * 0.5f;
+            view.localScale = _initialViewScale * Mathf.Lerp(1f, viewScale, t);
         }
 
         private void TryBounce(Collider other)
@@ -56,9 +53,6 @@ namespace NonameGame
             var netObj = other.GetComponentInParent<NetworkObject>();
             if (netObj == null)
                 return;
-
-            if (view != null)
-                view.localScale = Vector3.one * initViewScale * viewScale;
 
             if (!netObj.HasStateAuthority)
                 return;

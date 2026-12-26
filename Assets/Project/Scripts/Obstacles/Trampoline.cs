@@ -9,7 +9,7 @@ namespace NonameGame
         [Header("Настройки батута")]
         [SerializeField] private float bounceStrength = 2f;
         [SerializeField] private float viewScale = 1.1f;
-        [SerializeField] private float viewScaleSpeed = 5f;
+        [SerializeField] private float viewScaleSpeed = 10f;
         [SerializeField] private float controlLockTime = 0.35f;
         [SerializeField] private string playerTag = "Player";
         [SerializeField] private Transform view;
@@ -21,11 +21,12 @@ namespace NonameGame
         [SerializeField] private float extraUpwardLift = 0.25f;
 
         private readonly List<Rigidbody> _rigidbodies = new List<Rigidbody>();
-        private float initViewScale; 
+        private Vector3 _initialViewScale;
 
         void Awake()
         {
-            initViewScale = view.transform.localScale.x;
+            if (view != null)
+                _initialViewScale = view.localScale;
         }
 
         private void OnCollisionEnter(Collision collision)
@@ -63,18 +64,14 @@ namespace NonameGame
                     rb.linearVelocity = launchVelocity;
                 }
             }
-
-            if (view != null)
-                view.localScale = Vector3.one * initViewScale * viewScale;
         }
-        
+
         void Update()
         {
-            if (view.localScale.x > initViewScale)
-            {
-                var scale = view.localScale.x - Time.deltaTime * viewScaleSpeed;
-                view.localScale = Vector3.one * scale;
-            }
+            if (view == null) return;
+
+            float t = (Mathf.Sin(Time.time * viewScaleSpeed) + 1f) * 0.5f;
+            view.localScale = _initialViewScale * Mathf.Lerp(1f, viewScale, t);
         }
 
         public void Add(Rigidbody rb)
