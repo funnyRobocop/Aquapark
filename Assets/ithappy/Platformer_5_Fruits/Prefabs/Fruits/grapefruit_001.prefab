@@ -73,14 +73,45 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 16857841d7c598d4baca834e079e84e4, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 3217974264049929729}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 16857841d7c598d4baca834e079e84e4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8129630545210527257}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 16857841d7c598d4baca834e079e84e4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8630367805636316095}
   m_SourcePrefab: {fileID: 100100000, guid: 16857841d7c598d4baca834e079e84e4, type: 3}
+--- !u!4 &8343663031426038326 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 16857841d7c598d4baca834e079e84e4, type: 3}
+  m_PrefabInstance: {fileID: 8376726297095200221}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &8683351292795773068 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 16857841d7c598d4baca834e079e84e4, type: 3}
   m_PrefabInstance: {fileID: 8376726297095200221}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3217974264049929729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8683351292795773068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c05a150fbcc528345ac8beb0187980b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NonameGame.Trampoline
+  bounceStrength: 16
+  viewScale: 1.1
+  viewScaleSpeed: 0.1
+  controlLockTime: 0
+  playerTag: Player
+  view: {fileID: 8343663031426038326}
+  localBounceAxis: {x: 0, y: 1, z: 0}
+  extraUpwardLift: 0
 --- !u!64 &8129630545210527257
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -103,3 +134,30 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 2169803568840653009, guid: 16857841d7c598d4baca834e079e84e4, type: 3}
+--- !u!54 &8630367805636316095
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8683351292795773068}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
