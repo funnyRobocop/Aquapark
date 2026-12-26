@@ -122,6 +122,20 @@ namespace NonameGame
             _externalVelocity = vel;
         }
 
+        public void ApplyPlatformRotation(Vector3 pivot, Vector3 axis, float deltaAngle)
+        {
+            if (!HasStateAuthority) return;
+            if (_rb == null) return;
+
+            Quaternion deltaRotation = Quaternion.AngleAxis(deltaAngle, axis);
+
+            Vector3 relative = _rb.position - pivot;
+            _rb.position = pivot + deltaRotation * relative;
+            _rb.rotation = deltaRotation * _rb.rotation;
+
+            _targetAngle += axis.y >= 0f ? deltaAngle : -deltaAngle;
+        }
+
         public void LaunchFromTrampoline(Vector3 launchVelocity, float lockDuration)
         {
             if (!HasStateAuthority) return;
