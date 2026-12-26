@@ -39,6 +39,8 @@ namespace NonameGame
 
         void Update()
         {
+            if (view == null) return;
+            
             if (view.localScale.x > initViewScale)
             {
                 var scale = view.localScale.x - Time.deltaTime * viewScaleSpeed;
