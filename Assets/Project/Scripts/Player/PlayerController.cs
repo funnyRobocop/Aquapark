@@ -14,6 +14,10 @@ namespace NonameGame
         [SerializeField] private float airControl = 0.6f;
         private Vector3 _externalVelocity;
         private Rotator _platformRotator;
+        private bool    _platformCarryInitialized;
+        private Vector3 _platformTargetPosition;
+        private Vector3 _platformLastPosition;
+        private const float PlatformPositionLerp = 0.5f;
 
         [Header("Velocity Limits")]
         [SerializeField] private float maxHorizontalSpeed = 25f;
@@ -126,19 +130,26 @@ namespace NonameGame
         public void SetDiskPlatform(Rotator rotator)
         {
             if (!HasStateAuthority) return;
-            _platformRotator = rotator;
+            if (_platformRotator != rotator)
+            {
+                _platformRotator = rotator;
+                _platformCarryInitialized = false;
+            }
         }
 
         public void ClearDiskPlatform(Rotator rotator)
         {
             if (!HasStateAuthority) return;
             if (_platformRotator == rotator)
+            {
                 _platformRotator = null;
+                _platformCarryInitialized = false;
+            }
         }
 
-        private void ApplyPlatformRotation()
+        private void Update()
         {
-            if (_platformRotator == null || _rb == null)
+            if (!HasStateAuthority || _platformRotator == null || _rb == null)
                 return;
 
             float speed = _platformRotator.RotationSpeed;
@@ -150,14 +161,31 @@ namespace NonameGame
                 return;
             axis.Normalize();
 
-            float deltaAngle = speed * Runner.DeltaTime;
+            Vector3 currentPos = _rb.position;
+            if (!_platformCarryInitialized)
+            {
+                _platformTargetPosition = currentPos;
+                _platformLastPosition = currentPos;
+                _platformCarryInitialized = true;
+            }
+
+            float deltaTime = Time.deltaTime;
+            if (deltaTime <= 0f)
+                return;
+
+            float deltaAngle = speed * deltaTime;
             Quaternion deltaRotation = Quaternion.AngleAxis(deltaAngle, axis);
-
             Vector3 pivot = _platformRotator.transform.position;
-            Vector3 relative = _rb.position - pivot;
-            _rb.position = pivot + deltaRotation * relative;
-            _rb.rotation = deltaRotation * _rb.rotation;
 
+            // Учитываем собственное перемещение игрока, чтобы Lerp не возвращал его назад.
+            _platformTargetPosition += currentPos - _platformLastPosition;
+            _platformTargetPosition = pivot + deltaRotation * (_platformTargetPosition - pivot);
+
+            Vector3 nextPos = Vector3.Lerp(currentPos, _platformTargetPosition, PlatformPositionLerp);
+            _rb.position = nextPos;
+            _platformLastPosition = nextPos;
+
+            _rb.rotation = deltaRotation * _rb.rotation;
             _targetAngle += axis.y >= 0f ? deltaAngle : -deltaAngle;
         }
 
@@ -232,8 +260,6 @@ namespace NonameGame
             {
                 _moveDir = Vector3.zero;
             }
-
-            ApplyPlatformRotation();
 
             CheckGrounded();
             CheckStep();
