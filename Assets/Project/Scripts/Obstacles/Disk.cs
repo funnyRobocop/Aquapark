@@ -9,20 +9,21 @@ namespace NonameGame
         private Rotator _rotator;
 
         private readonly HashSet<PlayerController> _playersOnDisk = new HashSet<PlayerController>();
-        private float _lastTime;
 
         private void Awake()
         {
             if (_rotator == null)
                 _rotator = GetComponentInChildren<Rotator>();
-            _lastTime = GetTime();
         }
 
-        private float GetTime()
+        private void OnDisable()
         {
-            return SimulationTimeProvider.Instance != null
-                ? SimulationTimeProvider.Time
-                : Time.time;
+            foreach (var player in _playersOnDisk)
+            {
+                if (player != null)
+                    player.ClearDiskPlatform(_rotator);
+            }
+            _playersOnDisk.Clear();
         }
 
         private void OnCollisionEnter(Collision collision)
@@ -39,7 +40,7 @@ namespace NonameGame
         {
             var player = collision.collider.GetComponentInParent<PlayerController>();
             if (player != null)
-                _playersOnDisk.Remove(player);
+                RemovePlayer(player);
         }
 
         private void HandleCollision(Collision collision)
@@ -50,13 +51,23 @@ namespace NonameGame
 
             if (IsStandingOnTop(collision))
             {
-                if (player.HasStateAuthority)
+                if (player.HasStateAuthority && _rotator != null)
+                {
                     _playersOnDisk.Add(player);
+                    player.SetDiskPlatform(_rotator);
+                }
             }
             else
             {
-                _playersOnDisk.Remove(player);
+                RemovePlayer(player);
             }
+        }
+
+        private void RemovePlayer(PlayerController player)
+        {
+            _playersOnDisk.Remove(player);
+            if (player != null)
+                player.ClearDiskPlatform(_rotator);
         }
 
         private bool IsStandingOnTop(Collision collision)
@@ -67,35 +78,6 @@ namespace NonameGame
                     return true;
             }
             return false;
-        }
-
-        private void FixedUpdate()
-        {
-            float now = GetTime();
-            float deltaTime = now - _lastTime;
-            _lastTime = now;
-
-            if (_playersOnDisk.Count == 0)
-                return;
-
-            if (_rotator == null || Mathf.Approximately(_rotator.RotationSpeed, 0f))
-                return;
-
-            if (deltaTime <= 0f || deltaTime > 0.25f)
-                return;
-
-            Vector3 axis = _rotator.transform.TransformDirection(_rotator.RotationAxis.normalized);
-            if (axis.sqrMagnitude < 0.0001f)
-                return;
-            axis.Normalize();
-
-            Vector3 pivot = _rotator.transform.position;
-            float deltaAngle = _rotator.RotationSpeed * deltaTime;
-
-            _playersOnDisk.RemoveWhere(p => p == null || !p.HasStateAuthority);
-
-            foreach (var player in _playersOnDisk)
-                player.ApplyPlatformRotation(pivot, axis, deltaAngle);
         }
     }
 }

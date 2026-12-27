@@ -13,6 +13,7 @@ namespace NonameGame
         [SerializeField] private float dampSpeedDown      = 0.04f;
         [SerializeField] private float airControl = 0.6f;
         private Vector3 _externalVelocity;
+        private Rotator _platformRotator;
 
         [Header("Velocity Limits")]
         [SerializeField] private float maxHorizontalSpeed = 25f;
@@ -122,13 +123,37 @@ namespace NonameGame
             _externalVelocity = vel;
         }
 
-        public void ApplyPlatformRotation(Vector3 pivot, Vector3 axis, float deltaAngle)
+        public void SetDiskPlatform(Rotator rotator)
         {
             if (!HasStateAuthority) return;
-            if (_rb == null) return;
+            _platformRotator = rotator;
+        }
 
+        public void ClearDiskPlatform(Rotator rotator)
+        {
+            if (!HasStateAuthority) return;
+            if (_platformRotator == rotator)
+                _platformRotator = null;
+        }
+
+        private void ApplyPlatformRotation()
+        {
+            if (_platformRotator == null || _rb == null)
+                return;
+
+            float speed = _platformRotator.RotationSpeed;
+            if (Mathf.Approximately(speed, 0f))
+                return;
+
+            Vector3 axis = _platformRotator.transform.TransformDirection(_platformRotator.RotationAxis.normalized);
+            if (axis.sqrMagnitude < 0.0001f)
+                return;
+            axis.Normalize();
+
+            float deltaAngle = speed * Runner.DeltaTime;
             Quaternion deltaRotation = Quaternion.AngleAxis(deltaAngle, axis);
 
+            Vector3 pivot = _platformRotator.transform.position;
             Vector3 relative = _rb.position - pivot;
             _rb.position = pivot + deltaRotation * relative;
             _rb.rotation = deltaRotation * _rb.rotation;
@@ -207,6 +232,8 @@ namespace NonameGame
             {
                 _moveDir = Vector3.zero;
             }
+
+            ApplyPlatformRotation();
 
             CheckGrounded();
             CheckStep();
