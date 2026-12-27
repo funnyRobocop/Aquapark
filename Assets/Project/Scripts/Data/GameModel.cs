@@ -40,11 +40,9 @@ namespace NonameGame
             {
                 if (levelIndex <= 0 || levelIndex >= SceneManager.sceneCountInBuildSettings)
                 {
-                    Debug.LogWarning($"LevelIndex {levelIndex} is out of bounds. Resetting to first level.");
                     levelIndex = MatchManager.Instance?.FirstLevelBuildIndex ?? 1;
                 }
 
-                Debug.Log($"LevelIndex {levelIndex}");
                 return levelIndex;
             }
 
