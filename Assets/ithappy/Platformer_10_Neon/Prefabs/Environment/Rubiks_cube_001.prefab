@@ -5,6 +5,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: f227b755c2b70114da3af6045d7ad836, type: 3}
@@ -52,29 +53,27 @@ PrefabInstance:
       value: Rubiks_cube_001
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f227b755c2b70114da3af6045d7ad836, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -5615799449330441090}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f227b755c2b70114da3af6045d7ad836, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1892452288612303230}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f227b755c2b70114da3af6045d7ad836, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4116626129414434370}
   m_SourcePrefab: {fileID: 100100000, guid: f227b755c2b70114da3af6045d7ad836, type: 3}
 --- !u!1 &8435167283978775637 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f227b755c2b70114da3af6045d7ad836, type: 3}
   m_PrefabInstance: {fileID: 8777183784081559812}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &-2706772719418210405
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8435167283978775637}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -8292341045811939076, guid: f227b755c2b70114da3af6045d7ad836, type: 3}
 --- !u!95 &-5615799449330441090
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -88,6 +87,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
