@@ -48,9 +48,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d21d89532f290bc49944d0eb3c1d6b20, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d21d89532f290bc49944d0eb3c1d6b20, type: 3}
       propertyPath: m_Name
       value: pillar_001
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d21d89532f290bc49944d0eb3c1d6b20, type: 3}
+      propertyPath: m_Layer
+      value: 13
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -58,21 +66,21 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d21d89532f290bc49944d0eb3c1d6b20, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2625782339989198105}
+      addedObject: {fileID: 1511886297013346761}
   m_SourcePrefab: {fileID: 100100000, guid: d21d89532f290bc49944d0eb3c1d6b20, type: 3}
 --- !u!1 &5476547902372472277 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d21d89532f290bc49944d0eb3c1d6b20, type: 3}
   m_PrefabInstance: {fileID: 4666277444928362628}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &2625782339989198105
-MeshCollider:
+--- !u!136 &1511886297013346761
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5476547902372472277}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 9a30121a519708a4f920e520a7127021, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -83,7 +91,8 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2675263355218558097, guid: d21d89532f290bc49944d0eb3c1d6b20, type: 3}
+  serializedVersion: 2
+  m_Radius: 0.686913
+  m_Height: 1.9999999
+  m_Direction: 1
+  m_Center: {x: -0.00008383393, y: 1, z: -0.0000052452087}

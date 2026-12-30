@@ -109,7 +109,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3692537062873893981, guid: 556f1145aa9cace4691324ef4e554838, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.0014566993
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 3692537062873893981, guid: 556f1145aa9cace4691324ef4e554838, type: 3}
       propertyPath: m_LocalPosition.z
@@ -117,11 +117,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3692537062873893981, guid: 556f1145aa9cace4691324ef4e554838, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9659258
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3692537062873893981, guid: 556f1145aa9cace4691324ef4e554838, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.2588191
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3692537062873893981, guid: 556f1145aa9cace4691324ef4e554838, type: 3}
       propertyPath: m_LocalRotation.y
@@ -133,7 +133,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3692537062873893981, guid: 556f1145aa9cace4691324ef4e554838, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 30
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3692537062873893981, guid: 556f1145aa9cace4691324ef4e554838, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -177,6 +177,9 @@ MonoBehaviour:
   duration: 3
   useRandomDelay: 1
   maxRandomDelay: 1
+  useFixedDelay: 0
+  fixedDelay: 0
+  delayBetweenCycles: 0
 --- !u!4 &6589766278088012055 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3692537062873893981, guid: 556f1145aa9cace4691324ef4e554838, type: 3}
