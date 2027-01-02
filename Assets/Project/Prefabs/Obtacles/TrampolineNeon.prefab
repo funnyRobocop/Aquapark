@@ -228,7 +228,7 @@ MonoBehaviour:
   viewScaleSpeed: 10
   controlLockTime: 0
   playerTag: Player
-  view: {fileID: 1100844056915738400}
+  view: {fileID: 0}
   localBounceAxis: {x: 0, y: 1, z: 0}
   extraUpwardLift: 0
 --- !u!1 &5575455909384645737
@@ -242,6 +242,7 @@ GameObject:
   - component: {fileID: 1100844056915738400}
   - component: {fileID: 7430456779668241340}
   - component: {fileID: 2244055683605001978}
+  - component: {fileID: 7238814993574796012}
   m_Layer: 0
   m_Name: Pillow
   m_TagString: Untagged
@@ -321,6 +322,26 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7238814993574796012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5575455909384645737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3622ab2e38b310241b9c8e67cc51b69b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ithappy.Platformer_10_Neon.OscillateScale
+  scaleAxis: {x: 0, y: 1, z: 0}
+  scaleFactor: 2
+  duration: 1
+  useRandomDelay: 1
+  maxRandomDelay: 1
+  useFixedDelay: 0
+  fixedDelay: 0
+  delayBetweenCycles: 0
 --- !u!1 &6709986768990442327
 GameObject:
   m_ObjectHideFlags: 0
